@@ -2,6 +2,24 @@
 
 ---
 
+## v2.0 [2026-12-15]
+
+### Features
+
+- Refactored architecture into `Regular-Profile` and `Mini-profile` sharing a unified modular structure
+- Externalized UI components into `HelpScreen.ps1`, `Write-StartScreen.ps1`, and `Help-Themes.json`
+- Added self-contained `Start-Transscript.ps1` with embedded helpers (`Get-TranscriptName`, `Test-ConsoleHost`, `Replace-InvalidFileCharacters`)
+- Added `Find-file.ps1` to `Profile/func/`
+- Added PID-validated `Profile.lock` concurrency guard and `Test-IsAdmin` checks
+- Automated Markdown documentation generation via `Create-Docs.ps1`
+
+### Changed
+
+- Removed legacy monolithic profile layout and `setup.ps1` in favor of direct folder deployment into `Documents\WindowsPowerShell`
+- Updated `README.md` and `Con-Emu.md` to reflect the new profile structure and task commands
+
+---
+
 ## v1.0 [2024-03-25]
 
 ### Features

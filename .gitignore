@@ -3,22 +3,29 @@
 # =========================
 *.test.ps1
 !Template.Full.ps1
+.qodo
+*.bak
 
 # =========================
 # Personal Module File
 # =========================
-/Profile/module.json
-/Profile/environment.json
+Regular-Profile/Profile/module.json
+Regular-Profile/Profile/environment.json
 
 # =========================
-# Personal Module File
+# Personal Help-Theme File
 # =========================
-/Profile/PowerTabConfig.xml
+Help-Themes.json
 
+# =========================
+# Personal PowerTab File
+# =========================
+Regular-Profile/Profile/PowerTabConfig.xml
+Mini-Profile/Profile/PowerTabConfig.xml
 # =========================
 # Lock-File
 # =========================
-Profile.lock
+Regular-Profile/Profile/Profile.lock
 
 # =========================
 # Numerous always-ignore extensions
