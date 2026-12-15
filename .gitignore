@@ -42,6 +42,13 @@ Regular-Profile/Profile/Profile.lock
 *~
 
 # =========================
+# Font Files
+# =========================
+!/Fonts/CascadiaCode-2407.24.zip
+!/Fonts/delugia-complete.zip
+!/Fonts/HackNerdFont.zip
+
+# =========================
 # Editor folders
 # =========================
 .cache

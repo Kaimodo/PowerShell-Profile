@@ -20,6 +20,14 @@ Modular PowerShell profile architecture for Windows PowerShell and PowerShell 7+
 
 Copy either `Mini-Profile` or `Regular-Profile` (together with `Profile/`) into `Documents\WindowsPowerShell` (or the directory of your `$PROFILE` path), copy or rename any `.sample` JSON/XML files to their active filenames, and set `SampleMode` in `Profile/environment.json` to `false`.
 
+## Fonts
+
+The `/Fonts` directory contains three font packages for terminal and code display:
+
+- **Delugia Complete** (`delugia-complete`)
+- **Hack Nerd Font** (`HackNerdFont`)
+- **Cascadia Code** (`CascadiaCode`)
+- 
 ---
 
 > [!NOTE]
