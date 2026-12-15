@@ -5,6 +5,14 @@
 .DESCRIPTION
     Mini helper functions
 #>
+<#
+.SYNOPSIS
+    Provides small utility functions and helpers for the PowerShell profile.
+.DESCRIPTION
+    Defines lightweight helper functions used across interactive PowerShell sessions and profile scripts.
+.EXAMPLE
+    Get-Help -Name Mini-Functions
+#>
 
 # Directory traversal
 function cd...  { Set-Location ..\.. }

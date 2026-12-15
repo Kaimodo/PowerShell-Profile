@@ -420,14 +420,18 @@ process {
         else {
             $Function = $Ast.EndBlock.Statements.where{ $_ -is [FunctionDefinitionAst] }
             if ($Function.Count -eq 1) { $Function.Body }
-            else { $Ast.EndBlock.Statements.where{ $_.name -is $File.BaseName }.Body }
+            else {
+                $NamedFunc = $Ast.EndBlock.Statements.where{ $_.Name -eq $File.BaseName }.Body
+                if ($NamedFunc) { $NamedFunc } else { $Ast }
+            }
         }
     if (-not $Body) { StopError "Cannot find any parameters." }
     $Help = GetCommentedHelp $Body
     if (-not $Help -and $Body.Parent) { $Help = GetCommentedHelp $Ast }
+    if (-not $Help) { $Help = GetCommentedHelp $Ast }
     if (-not $Help) { StopError "Cannot find comment base help in '$Source'" }
 
-    $Parameters = $Body.ParamBlock.Parameters
+    $Parameters = @($Body.ParamBlock.Parameters)
     $ParameterSets = [Ordered]@{}
     $AllSets = [List[String]]::new()
     $Parameters.foreach{
@@ -528,7 +532,9 @@ process {
         '## Parameters'
         $Parameters.foreach{
             $Name = $_.Name.VariablePath.UserPath
-            $Type = if ($_.StaticType.Name -ne 'SwitchParameter') { $_.StaticType.Name -as [Type] }
+            $Type = if ($_.StaticType.Name -ne 'SwitchParameter') {
+                 try { $_.StaticType.Name -as [Type] } catch { $null }
+            }
             $TypeLink = if ($Type) {
                 $TypeUri = 'https://docs.microsoft.com/en-us/dotnet/api/' + $Type.FullName
                 " <a href=""$TypeUri"">&lt;$($Type.Name)&gt;</a>"

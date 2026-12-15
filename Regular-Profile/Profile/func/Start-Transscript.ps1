@@ -6,6 +6,14 @@
     Self-contained transcript starter with embedded helpers
 #>
 
+<#
+.SYNOPSIS
+    Starts or manages PowerShell session transcript logging.
+.DESCRIPTION
+    Configures and starts transcript recording and related helper routines for profile sessions.
+.EXAMPLE
+    .\Start-Transscript.ps1
+#>
 function Replace-InvalidFileCharacters {
     param(
         [string]$StringIn,

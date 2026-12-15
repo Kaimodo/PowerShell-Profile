@@ -1,10 +1,22 @@
-## content of .\Read-YesNoWithTimeout.ps1 ##
 <#PSScriptInfo
 .VERSION 0.4
 .AUTHOR Kai Krutscho
 .PROJECTURI https://www.github.com/Kaimodo/PowerShell-Profile
 .DESCRIPTION
-    Set common Aliasses
+    Prompts for a yes/no response with a configurable timeout
+#>
+
+<#
+.SYNOPSIS
+    Prompts for a yes/no response with a configurable timeout.
+.DESCRIPTION
+    Waits for a key press (J/Y for yes, N or Enter for no) up to TimeoutSeconds and falls back to false on timeout or non-console hosts.
+.PARAMETER Prompt
+    The prompt message shown to the user.
+.PARAMETER TimeoutSeconds
+    Number of seconds to wait before returning the default response ($false).
+.EXAMPLE
+    Read-YesNoWithTimeout -Prompt "Continue?" -TimeoutSeconds 5
 #>
 function Read-YesNoWithTimeout {
     [CmdletBinding()]

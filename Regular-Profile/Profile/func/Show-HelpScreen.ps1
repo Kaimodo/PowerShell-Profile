@@ -6,6 +6,21 @@
     Renders the compact profile help screen using Profile\Help-Themes.json
 #>
 
+<#
+.SYNOPSIS
+    Renders the compact profile help screen using Help-Themes.json.
+.DESCRIPTION
+    Loads theme settings and text sections from Help-Themes.json and prints a framed help screen to the console.
+.PARAMETER ConfigPath
+    Path to the Help-Themes.json configuration file.
+.PARAMETER ThemeName
+    Optional theme name to override ActiveTheme from the configuration.
+.EXAMPLE
+    Show-HelpScreen
+.EXAMPLE
+    Show-HelpScreen -ThemeName "Default"
+#>
+
 function Show-HelpScreen {
     [CmdletBinding()]
     param(

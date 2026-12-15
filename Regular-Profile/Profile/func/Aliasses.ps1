@@ -6,6 +6,15 @@
     Set common aliases, directory helpers, and elevation/safe-remove commands
 #>
 
+<#
+.SYNOPSIS
+    Configures common aliases and helper commands for the PowerShell profile.
+.DESCRIPTION
+    Sets aliases (dir, ls, sudo, rm) and defines cdirl, Invoke-Elevated, and Remove-ItemSafely.
+.EXAMPLE
+    Invoke-Elevated pwsh
+#>
+
 Set-Alias -Name dir -Value Get-ChildItem -Option AllScope
 Set-Alias -Name ls  -Value Get-ChildItem -Option AllScope
 

@@ -6,7 +6,17 @@
     Searches recursively for files matching a name pattern in the current directory
 #>
 
-function find-file {
+<#
+.SYNOPSIS
+    Searches recursively for files matching a name pattern in the current directory.
+.DESCRIPTION
+    Finds all files in the current directory tree whose name contains the specified string.
+.PARAMETER Name
+    The file name or partial name to search for.
+.EXAMPLE
+    Find-File "profile"
+#>
+function Find-File {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true, Position = 0)]
